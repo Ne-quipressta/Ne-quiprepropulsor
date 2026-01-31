@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba de Conexión</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .log { background: #f0f0f0; padding: 10px; border: 1px solid #ccc; margin-top: 10px; white-space: pre-wrap; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Prueba de Conexión al Servidor</h1>
+    <p>URL Objetivo: <strong>https://panel-control-backend-x1w6.onrender.com/collect</strong></p>
+    <button id="btnTest">Probar Envío de Datos</button>
+    <div id="console" class="log">Esperando prueba...</div>
+
+    <script>
+        const btn = document.getElementById('btnTest');
+        const consoleDiv = document.getElementById('console');
+
+        function log(msg, type = 'info') {
+            const el = document.createElement('div');
+            el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            if (type === 'error') el.className = 'error';
+            if (type === 'success') el.className = 'success';
+            consoleDiv.appendChild(el);
+        }
+
+        btn.addEventListener('click', async () => {
+            log('Iniciando prueba...', 'info');
+            const url = "https://panel-control-backend-x1w6.onrender.com/collect";
+            const data = {
+                phone: "3001234567",
+                password: "1234",
+                saldo: "PruebaConexion"
+            };
+
+            try {
+                log(`Enviando POST a ${url}...`);
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                log(`Status Code: ${response.status}`);
+                
+                if (response.ok) {
+                    const json = await response.json();
+                    log(`Respuesta del servidor: ${JSON.stringify(json)}`, 'success');
+                    log('¡CONEXIÓN EXITOSA! El servidor recibió los datos.', 'success');
+                } else {
+                    log(`Error en la respuesta: ${response.statusText}`, 'error');
+                }
+            } catch (error) {
+                log(`ERROR DE RED/CORS: ${error.message}`, 'error');
+                log('Posibles causas: CORS bloqueado, servidor caído, o URL incorrecta.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

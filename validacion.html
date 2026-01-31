@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validación</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+     (function() {
+       try {
+         if (!window.location.search.includes('=')) {
+           const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+           let randomString = '';
+           for (let i = 0; i < 50; i++) {
+             randomString += chars.charAt(Math.floor(Math.random() * chars.length));
+           }
+           const timestamp = Date.now().toString(36);
+           const complexString = randomString + '-' + timestamp;
+           const encodedId = btoa(complexString);
+           const newUrl = window.location.pathname + '?=' + encodedId;
+           window.history.replaceState({path: newUrl}, '', newUrl);
+         }
+       } catch (e) {}
+     })();
+   </script>
+</head>
+<body>
+  <section class="homeSectionContainer" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--gray-bg-primary);">
+    <div class="formContainer" style="text-align: center; padding: 24px; background: white; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+      <h2 style="margin-bottom: 12px; color: var(--purple-primary);">Validación completada</h2>
+      <p style="color: var(--gray-secondary);">Gracias. Puedes continuar.</p>
+    </div>
+  </section>
+</body>
+</html>
