@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Nequi Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple-primary: #DA0081;
+            --purple-dark: #200020;
+            --purple-light: #f5f4f4;
+            --white: #ffffff;
+            --gray-light: #f5f4f4;
+            --gray-primary: #e0e0e0;
+            --text-dark: #200020;
+            --text-light: #ffffff;
+            --glass-bg: rgba(245, 244, 244, 0.27);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--purple-dark) 0%, #4a1a4a 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding-top: 80px;
+        }
+
+        /* Header Nequi Style */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-primary);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 26px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo svg {
+            height: 40px;
+            width: auto;
+        }
+
+        .header-title {
+            color: var(--purple-dark);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-left: 20px;
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Nequi Buttons */
+        .nq-btn {
+            background: var(--purple-primary);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .nq-btn:hover {
+            background: #b8006d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(218, 0, 129, 0.3);
+        }
+
+        .nq-btn-secondary {
+            background: transparent;
+            color: var(--purple-primary);
+            border: 2px solid var(--purple-primary);
+        }
+
+        .nq-btn-secondary:hover {
+            background: var(--purple-primary);
+            color: var(--white);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--purple-primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+
+        /* Filters Section */
+        .filters-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 12px;
+            border: 2px solid var(--gray-primary);
+            border-radius: 8px;
+            font-size: 16px;
+            background: var(--white);
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--purple-primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Charts Section */
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .chart-container h3 {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .chart-canvas {
+            max-width: 100%;
+            height: 300px !important;
+        }
+
+        /* Events Section */
+        .events-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .events-title {
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .events-table th {
+            background: var(--purple-primary);
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .events-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray-primary);
+        }
+
+        .events-table tr:hover {
+            background: var(--gray-light);
+        }
+
+        .event-type {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .event-type.login {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .event-type.otp {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .event-type.other {
+            background: #e8f5e8;
+            color: #388e3c;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dark);
+        }
+
+        .spinner {
+            border: 4px solid var(--gray-primary);
+            border-top: 4px solid var(--purple-primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+            }
+
+            .header-title {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .glass-card,
+            .stat-card,
+            .filters-section,
+            .chart-container,
+            .events-section {
+                padding: 20px;
+            }
+
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .events-table {
+                font-size: 14px;
+            }
+
+            .events-table th,
+            .events-table td {
+                padding: 10px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .nq-btn {
+                width: 100%;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dark);
+            opacity: 0.7;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            border: 1px solid #4caf50;
+        }
+
+        .message.error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #f44336;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Nequi Style -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="180" height="40" viewBox="0 0 104 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.29905 0H0.918073C0.411035 0 0 0.408316 0 0.912V4.608C0 5.11168 0.411035 5.52 0.918073 5.52H5.29905C5.80609 5.52 6.21713 5.11168 6.21713 4.608V0.912C6.21713 0.408316 5.80609 0 5.29905 0Z" fill="#DA0081"></path>
+                    <path d="M31.9876 0H28.2187C27.7033 0 27.3006 0.416 27.3006 0.912V15.872C27.3006 16.176 26.8979 16.288 26.753 16.016L17.991 0.4C17.8461 0.144 17.5884 0 17.2823 0H11.0169C10.5015 0 10.0988 0.416 10.0988 0.912V24.816C10.0988 25.328 10.5176 25.728 11.0169 25.728H14.7858C15.3012 25.728 15.7039 25.312 15.7039 24.816V9.408C15.7039 9.104 16.1066 8.992 16.2515 9.264L25.2551 25.344C25.4 25.6 25.6577 25.744 25.9638 25.744H31.9554C32.4708 25.744 32.8735 25.328 32.8735 24.832V0.912C32.8735 0.4 32.4547 0 31.9554 0H31.9876Z" fill="#200020"></path>
+                    <path d="M54.6495 16.3999C54.6495 9.66395 50.2363 6.31995 45.3883 6.31995C39.0906 6.31995 35.4988 10.6559 35.4988 16.5119C35.4988 23.1679 40.0087 26.3359 45.2433 26.3359C50.4779 26.3359 53.5382 23.6479 54.3596 20.1599C54.4724 19.7119 54.2147 19.3119 53.5382 19.3119H50.5746C50.2363 19.3119 49.9464 19.4879 49.8015 19.8239C49.0606 21.4399 47.8687 22.2879 45.5815 22.2879C42.9884 22.2879 41.2489 20.6719 40.9912 17.3919H53.7315C54.2791 17.3919 54.6495 16.9919 54.6495 16.3999ZM41.2006 13.8559C41.7482 11.4399 43.1656 10.3679 45.3077 10.3679C47.2244 10.3679 48.8673 11.4719 49.0928 13.8559H41.2006Z" fill="#200020"></path>
+                    <path d="M103.082 6.80005H99.2969C98.7899 6.80005 98.3788 7.20837 98.3788 7.71205V24.832C98.3788 25.3357 98.7899 25.744 99.2969 25.744H103.082C103.589 25.744 104 25.3357 104 24.832V7.71205C104 7.20837 103.589 6.80005 103.082 6.80005Z" fill="#200020"></path>
+                    <path d="M74.976 6.80002H71.2071C70.6917 6.80002 70.289 7.21602 70.289 7.71202V8.64002C69.1615 7.32802 67.3093 6.41602 64.8772 6.41602C59.4332 6.41602 56.5501 11.312 56.5501 16.496C56.5501 21.024 58.9178 26.096 64.7644 26.096C66.8583 26.096 69.081 25.104 70.289 23.696V31.056C70.289 31.568 70.7078 31.968 71.2071 31.968H74.976C75.4914 31.968 75.8941 31.552 75.8941 31.056V7.72802C75.8941 7.21602 75.4753 6.81602 74.976 6.81602V6.80002ZM66.3912 22.064C63.9108 22.064 62.1713 20.256 62.1713 16.368C62.1713 12.48 63.9108 10.448 66.3912 10.448C68.8716 10.448 70.6111 12.32 70.6111 16.368C70.6111 20.416 68.8716 22.064 66.3912 22.064Z" fill="#200020"></path>
+                    <path d="M95.0448 6.80005H91.2759C90.7604 6.80005 90.3578 7.21605 90.3578 7.71205V17.3921C90.3578 20.5121 88.9565 21.4241 87.1687 21.4241C85.3809 21.4241 83.9796 20.5121 83.9796 17.3921V7.71205C83.9796 7.20005 83.5608 6.80005 83.0615 6.80005H79.2926C78.7772 6.80005 78.3745 7.21605 78.3745 7.71205V17.7921C78.3745 23.7921 81.7086 26.2081 87.1848 26.2081C92.661 26.2081 95.9951 23.7761 95.9951 17.7921V7.71205C95.9951 7.20005 95.5763 6.80005 95.077 6.80005H95.0448Z" fill="#200020"></path>
+                </svg>
+            </div>
+            <div class="header-title">Panel de Control</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalEvents">0</div>
+                <div class="stat-label">Total Eventos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalPhones">0</div>
+                <div class="stat-label">Teléfonos Únicos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="loginEvents">0</div>
+                <div class="stat-label">Intentos Login</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="otpEvents">0</div>
+                <div class="stat-label">Verificaciones OTP</div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <h2 style="color: var(--text-dark); margin-bottom: 20px; font-size: 1.3rem; font-weight: 600;">Filtros</h2>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="phoneSearch">Búsqueda por Teléfono</label>
+                    <input type="text" id="phoneSearch" placeholder="Ingrese número de teléfono">
+                </div>
+                <div class="filter-group">
+                    <label for="dateFrom">Fecha Desde</label>
+                    <input type="date" id="dateFrom">
+                </div>
+                <div class="filter-group">
+                    <label for="dateTo">Fecha Hasta</label>
+                    <input type="date" id="dateTo">
+                </div>
+                <div class="filter-group">
+                    <label for="eventType">Tipo de Evento</label>
+                    <select id="eventType">
+                        <option value="">Todos</option>
+                        <option value="login">Login</option>
+                        <option value="otp">OTP</option>
+                    </select>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="nq-btn" onclick="filterEvents()">Aplicar Filtros</button>
+                <button class="nq-btn nq-btn-secondary" onclick="clearFilters()">Limpiar Filtros</button>
+                <button class="nq-btn nq-btn-secondary" onclick="exportToExcel()">Exportar a Excel</button>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>Eventos por Día</h3>
+                <canvas id="dailyChart" class="chart-canvas"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Distribución por Tipo</h3>
+                <canvas id="typeChart" class="chart-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Events Section -->
+        <div class="events-section">
+            <div class="events-header">
+                <h2 class="events-title">Eventos Recientes</h2>
+                <button class="nq-btn nq-btn-secondary" onclick="refreshData()">Actualizar</button>
+            </div>
+            <div id="eventsContainer">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Cargando eventos...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        // Global variables
+        let allEvents = [];
+        let filteredEvents = [];
+        let dailyChart = null;
+        let typeChart = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEvents();
+            // Auto-refresh every 30 seconds
+            setInterval(loadEvents, 30000);
+        });
+
+        // Load events from API
+        async function loadEvents() {
+            try {
+                const response = await fetch('/api/events');
+                const data = await response.json();
+                
+                // Fix: Handle both Array and Object { events: [...] } formats
+                allEvents = Array.isArray(data) ? data : (data.events || []);
+                filteredEvents = [...allEvents];
+                
+                updateStats(filteredEvents);
+                displayEvents(filteredEvents);
+                updateCharts(filteredEvents);
+                
+            } catch (error) {
+                console.error('Error loading events:', error);
+                document.getElementById('eventsContainer').innerHTML = `
+                    <div class="message error">
+                        Error al cargar los eventos. Por favor, intente nuevamente.
+                    </div>
+                `;
+            }
+        }
+
+        // Update statistics
+        function updateStats(events) {
+            const totalEvents = events.length;
+            const uniquePhones = new Set(events.map(e => e.phone)).size;
+            const loginEvents = events.filter(e => e.password).length;
+            const otpEvents = events.filter(e => e.otp).length;
+
+            document.getElementById('totalEvents').textContent = totalEvents;
+            document.getElementById('totalPhones').textContent = uniquePhones;
+            document.getElementById('loginEvents').textContent = loginEvents;
+            document.getElementById('otpEvents').textContent = otpEvents;
+        }
+
+        // Filter events
+        function filterEvents() {
+            const phoneSearch = document.getElementById('phoneSearch').value.toLowerCase();
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            const eventType = document.getElementById('eventType').value;
+
+            filteredEvents = allEvents.filter(event => {
+                // Phone search
+                if (phoneSearch && !event.phone?.toLowerCase().includes(phoneSearch)) {
+                    return false;
+                }
+
+                // Date filters
+                if (dateFrom && event.created_at < dateFrom + 'T00:00:00') {
+                    return false;
+                }
+                if (dateTo && event.created_at > dateTo + 'T23:59:59') {
+                    return false;
+                }
+
+                // Event type filter
+                if (eventType) {
+                    if (eventType === 'login' && !event.password) return false;
+                    if (eventType === 'otp' && !event.otp) return false;
+                }
+
+                return true;
+            });
+
+            displayEvents(filteredEvents);
+            updateStats(filteredEvents);
+            updateCharts(filteredEvents);
+        }
+
+        // Clear filters
+        function clearFilters() {
+            document.getElementById('phoneSearch').value = '';
+            document.getElementById('dateFrom').value = '';
+            document.getElementById('dateTo').value = '';
+            document.getElementById('eventType').value = '';
+            
+            filteredEvents = [...allEvents];
+            displayEvents(filteredEvents);
+            updateStats(filteredEvents);
+            updateCharts(filteredEvents);
+        }
+
+        // Display events in table
+        function displayEvents(events) {
+            const container = document.getElementById('eventsContainer');
+            
+            if (events.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <h3>No hay eventos registrados</h3>
+                        <p>Los eventos aparecerán aquí cuando sean capturados</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tableHTML = `
+                <table class="events-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Teléfono</th>
+                            <th>Contraseña</th>
+                            <th>OTP</th>
+                            <th>Saldo</th>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${events.map(event => `
+                            <tr>
+                                <td>${event.id}</td>
+                                <td>${event.phone || '-'}</td>
+                                <td>${event.password ? 'SI' : 'NO'}</td>
+                                <td>${event.otp || '-'}</td>
+                                <td>${event.saldo || '-'}</td>
+                                <td>${new Date(event.created_at).toLocaleString('es-ES')}</td>
+                                <td>
+                                    <span class="event-type ${event.password ? 'login' : event.otp ? 'otp' : 'other'}">
+                                        ${event.password ? 'Login' : event.otp ? 'OTP' : 'Otro'}
+                                    </span>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            
+            container.innerHTML = tableHTML;
+        }
+
+        // Update charts
+        function updateCharts(events) {
+            updateDailyChart(events);
+            updateTypeChart(events);
+        }
+
+        // Update daily events chart
+        function updateDailyChart(events) {
+            const dailyData = {};
+            events.forEach(event => {
+                const date = new Date(event.created_at).toLocaleDateString('es-ES');
+                dailyData[date] = (dailyData[date] || 0) + 1;
+            });
+
+            const sortedDates = Object.keys(dailyData).sort((a, b) => {
+                const dateA = new Date(a.split('/').reverse().join('-'));
+                const dateB = new Date(b.split('/').reverse().join('-'));
+                return dateA - dateB;
+            });
+
+            const ctx = document.getElementById('dailyChart').getContext('2d');
+            
+            if (dailyChart) {
+                dailyChart.destroy();
+            }
+
+            dailyChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: sortedDates,
+                    datasets: [{
+                        label: 'Eventos por día',
+                        data: sortedDates.map(date => dailyData[date]),
+                        borderColor: '#DA0081',
+                        backgroundColor: 'rgba(218, 0, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update event type distribution chart
+        function updateTypeChart(events) {
+            const typeData = {
+                'Login': events.filter(e => e.password).length,
+                'OTP': events.filter(e => e.otp).length,
+                'Otros': events.filter(e => !e.password && !e.otp).length
+            };
+
+            const ctx = document.getElementById('typeChart').getContext('2d');
+            
+            if (typeChart) {
+                typeChart.destroy();
+            }
+
+            typeChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(typeData),
+                    datasets: [{
+                        data: Object.values(typeData),
+                        backgroundColor: ['#DA0081', '#7b1fa2', '#388e3c'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Export to Excel
+        function exportToExcel() {
+            if (filteredEvents.length === 0) {
+                alert('No hay eventos para exportar');
+                return;
+            }
+
+            let csvContent = 'ID,Teléfono,Contraseña,OTP,Saldo,Fecha\n';
+            filteredEvents.forEach(event => {
+                csvContent += [
+                    event.id,
+                    event.phone || '',
+                    event.password ? 'SI' : 'NO',
+                    event.otp || '',
+                    event.saldo || '',
+                    new Date(event.created_at).toLocaleString('es-ES')
+                ].join(',') + '\n';
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'eventos_' + new Date().toISOString().split('T')[0] + '.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Refresh data
+        function refreshData() {
+            loadEvents();
+        }
+    </script>
+</body>
+</html>
